@@ -60,16 +60,37 @@ class Space : Node {
         Console.WriteLine($"Du er nu ved {name}");
 
         if (HasCard()) {
-            Console.WriteLine("Der et infokort i dette rum, husk samle det op ved brug af 'saml' kommandoen");
+            Console.WriteLine("Der er et infokort her. Skriv 'saml' for at samle det op.");
         }
     }
 
     public void ShowExits() {
-        Console.WriteLine();
-        Console.WriteLine("Udgange:");
+        List<string> meals = [];
+        List<string> exits = [];
 
-        foreach (string exit in edges.Keys) {
-            Console.WriteLine($" - {exit}");
+        foreach (var (key, node) in edges) {
+            if (node is Space space && space.HasMeal()) {
+                meals.Add(key);
+            }
+            else {
+                exits.Add(key);
+            }
+        }
+
+        PrintList("Måltider (brug 'spis <navn>'):", meals);
+        PrintList("Udgange (brug 'gå <navn>'):", exits);
+    }
+
+    private static void PrintList(string header, List<string> items) {
+        if (items.Count == 0) {
+            return;
+        }
+
+        Console.WriteLine();
+        Console.WriteLine(header);
+
+        foreach (string item in items) {
+            Console.WriteLine($" - {item}");
         }
     }
 

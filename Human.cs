@@ -25,8 +25,8 @@ public class Human {
             bmr = (10.0 * Weight) + (6.25 * Height) - (5.0 * Age) - 161.0;
         }
 
-        // Adjust for daily activity (easy to moderate)
-        bmr *= 1.5;
+        // Adjust for daily activity (lightly active)
+        bmr *= 1.375;
 
         return (uint)bmr;
     }
@@ -48,12 +48,20 @@ public class Human {
         return "Normalvægt";
     }
 
-    public void PrintMeals() {
-        foreach (Meal meal in inventory.GetMeals()) {
+    public bool PrintMeals() {
+        List<Meal> meals = inventory.GetMeals();
+
+        if (meals.Count == 0) {
+            return false;
+        }
+
+        foreach (Meal meal in meals) {
             int calories = meal.TotalCalories();
             string name = meal.GetName();
             Console.WriteLine($"{name}: {calories} kcal");
         }
+
+        return true;
     }
 
     public bool PrintCards() {
@@ -63,10 +71,10 @@ public class Human {
             return false;
         }
 
-        foreach (InfoCard card in cards){
-            string title = card.GetTitle();
-            string text = card.GetInformation();
-            Console.WriteLine($"{title}: {text}");
+        foreach (InfoCard card in cards) {
+            Console.WriteLine();
+            Console.WriteLine($"[{card.GetTitle()}]");
+            Console.WriteLine(card.GetInformation());
         }
 
         return true;

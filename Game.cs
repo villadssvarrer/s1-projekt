@@ -1,13 +1,14 @@
 class Game {
     private static void DisplayHelpCommand() {
         var commands = new (string cmd, string desc)[] {
-            ("afslut", "Afslutter programmet"),
-            ("hjælp", "Vis en hjælp besked"),
-            ("mad", "Vis spist mad"),
-            ("infokort", "Vis opsamlet informationskort"),
+            ("gå", "Gå til et rum, f.eks. 'gå morgenmad'"),
+            ("spis", "Spis et måltid, f.eks. 'spis croissant'"),
             ("saml", "Saml infokort op"),
-            ("spis", "Spis et måltid"),
-            ("information" , "viser ens profil"),
+            ("mad", "Vis spist mad"),
+            ("infokort", "Vis opsamlede infokort"),
+            ("information", "Vis din profil"),
+            ("hjælp", "Vis alle kommandoer"),
+            ("afslut", "Afslutter programmet"),
         };
 
         Console.WriteLine();
@@ -21,9 +22,11 @@ class Game {
     }
 
     private static void Main(string[] args) {
-        Console.OutputEncoding = System.Text.Encoding.UTF8; // enable danish character support (ø, æ, å)
+        // enable danish character support (ø, æ, å)
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        Console.InputEncoding = System.Text.Encoding.UTF8;
 
-        World? world = World.create();
+        World? world = World.Create();
 
         if (world is null) {
             Console.WriteLine("Kunne ikke indlæse verden.");
@@ -38,15 +41,21 @@ class Game {
         context.GetCurrent().ShowExits();
 
         while (context.IsActive()) {
+            Console.WriteLine();
             Console.Write("> ");
 
             string? line = Console.ReadLine();
 
             if (line == null) {
+                break;
+            }
+
+            string[] elements = line.Trim().ToLower().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            if (elements.Length == 0) {
                 continue;
             }
 
-            string[] elements = line.Split(" ");
             string command = elements[0];
             string[] parameters = GetParameters(elements);
 
@@ -57,7 +66,7 @@ class Game {
 
             case "gå":
                 if (parameters.Length == 0) {
-                    Console.WriteLine("Ukendt rum");
+                    Console.WriteLine("Angiv hvor du vil gå hen, f.eks. 'gå morgenmad'.");
                 }
                 else {
                     context.Transition(string.Join(" ", parameters));
@@ -94,6 +103,7 @@ class Game {
             }
         }
 
+        Console.WriteLine();
         Console.WriteLine("Spil afsluttet");
     }
 

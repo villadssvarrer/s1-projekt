@@ -58,4 +58,8 @@ public class Meal {
 
         return CaloriesPer100g * SizeGrams / 100;
     }
+
+    public int GetCalorieGuess() {
+        return CalorieGuess;
+    }
 }

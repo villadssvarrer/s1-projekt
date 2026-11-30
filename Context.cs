@@ -63,15 +63,15 @@ class Context {
         string ErrorString = "Du skal indtaste et positivt heltal, prøv igen.";
 
         while (true) {
-            Console.WriteLine("Hvor mange gram vil du spise?");
+            Console.Write("Hvor mange gram vil du spise? ");
 
             if (!int.TryParse(Console.ReadLine(), out int Grams) || Grams <= 0) {
                 Console.WriteLine(ErrorString);
                 continue;
             }
 
-            Console.WriteLine("Hvor mange kalorier tror du der er i måltidet?");
-
+            Console.Write("Hvor mange kalorier tror du der er i måltidet? ");
+            
             if (!int.TryParse(Console.ReadLine(), out int CalorieGuess) || CalorieGuess <= 0) {
                 Console.WriteLine(ErrorString);
                 continue;
@@ -90,7 +90,7 @@ class Context {
         while (true) {
             Console.Write(prompt);
 
-            if (uint.TryParse(Console.ReadLine() ?? "", out uint value)) {
+            if (uint.TryParse(Console.ReadLine() ?? "", out uint value) && value > 0) {
                 return value;
             }
 
@@ -132,22 +132,14 @@ class Context {
     }
 
     public void ShowFood() {
-        if (human == null) {
+        if (human == null || !human.PrintMeals()) {
             Console.WriteLine("Du har ikke spist endnu");
-            return;
         }
-
-        human.PrintMeals();
     }
 
-    public void ShowCards(){
-        if (human == null) {
-            Console.WriteLine("Du har endnu ikke samlet et Informations kort op");
-            return;
-        }
-        
-        if (!human.PrintCards()) {
-            Console.WriteLine("Du har endnu ikke samlet et Informations kort op");
+    public void ShowCards() {
+        if (human == null || !human.PrintCards()) {
+            Console.WriteLine("Du har endnu ikke samlet et informationskort op");
         }
     }
 
@@ -174,6 +166,7 @@ class Context {
         }
 
         human.inventory.AddCard(card);
+        Console.WriteLine($"Du har samlet infokortet op: {card.GetTitle()}");
     }
 
     public void EatMeal(string? MealName) {
@@ -190,10 +183,12 @@ class Context {
         Space? space = current.FollowEdge(MealName);
 
         if (space == null || !space.HasMeal()) {
-            Console.WriteLine($"Der er ingen mad ved navn '{MealName}' her.");
+            Console.WriteLine($"Der er intet måltid ved navn '{MealName}' her.");
             return;
         }
 
         PickupMeal(space);
+        current = space;
+        current.ShowExits();
     }
 }

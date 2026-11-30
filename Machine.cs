@@ -2,7 +2,6 @@ public abstract class Machine {
     public static void PrintResults(Human human) {
         uint calorieNeed = human.GetCalorieNeed();
         List<Meal> meals = human.inventory.GetMeals();
-        List<InfoCard> cards = human.inventory.GetCards(); 
 
         int TotalCalories = 0;
         int TotalPoints = 0;
@@ -19,7 +18,7 @@ public abstract class Machine {
             TotalPoints += points;
 
             string name = meal.GetName();
-            Console.WriteLine($"{name}: {calories} kcal | {points}/{Meal.MaxPoints} point");
+            Console.WriteLine($"{name}: {calories} kcal (dit gæt: {meal.GetCalorieGuess()}) | {points}/{Meal.MaxPoints} point");
         }
 
         Console.WriteLine();
@@ -41,10 +40,6 @@ public abstract class Machine {
         Console.WriteLine();
         Console.WriteLine($"Samlet point: {TotalPoints}/{maxPossiblePoints}");
 
-        foreach (InfoCard card in cards){
-            string title = card.GetTitle();
-            string text = card.GetInformation();
-            Console.WriteLine($"{title}: {text}");
-        }
+        human.PrintCards();
     }
 }
