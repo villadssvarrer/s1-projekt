@@ -90,6 +90,5 @@ public class Human {
         Console.WriteLine("Du er en " + (IsMale ? "mand" : "kvinde"));
         Console.WriteLine("Dit bmi: " + GetBmi().ToString("F1"));
         Console.WriteLine("Du er " + InterpretBmi(GetBmi()));
-        Console.WriteLine("Du skal spise " + GetCalorieNeed() + " kcal om dagen");
     }
 }

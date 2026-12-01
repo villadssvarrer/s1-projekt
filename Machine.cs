@@ -40,6 +40,12 @@ public abstract class Machine {
         Console.WriteLine();
         Console.WriteLine($"Samlet point: {TotalPoints}/{maxPossiblePoints}");
 
+        Console.WriteLine();
+
+        human.PrintProfile();
+
+        Console.WriteLine();
+
         human.PrintCards();
     }
 }

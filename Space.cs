@@ -60,7 +60,11 @@ class Space : Node {
         Console.WriteLine($"Du er nu ved {name}");
 
         if (HasCard()) {
-            Console.WriteLine("Der er et infokort her. Skriv 'saml' for at samle det op.");
+            Console.Write("Der er et ");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write("infokort");
+            Console.ResetColor();
+            Console.WriteLine(" her. Skriv 'saml' for at samle det op.");
         }
     }
 
