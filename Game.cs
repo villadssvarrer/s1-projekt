@@ -5,7 +5,7 @@ class Game {
             ("spis", "Spis et måltid, f.eks. 'spis croissant'"),
             ("saml", "Saml infokort op"),
             ("mad", "Vis spist mad"),
-            ("infokort", "Vis opsamlede infokort"),
+            ("infokort", "Vis opsamlede infokort."),
             ("information", "Vis din profil"),
             ("hjælp", "Vis alle kommandoer"),
             ("afslut", "Afslutter programmet"),

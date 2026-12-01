@@ -166,7 +166,7 @@ class Context {
         }
 
         human.inventory.AddCard(card);
-        Console.WriteLine($"Du har samlet infokortet op: {card.GetTitle()}");
+        Console.WriteLine($"Du har samlet infokortet op: {card.GetTitle()}. Skriv 'infokort' for at læse det.");
     }
 
     public void EatMeal(string? MealName) {

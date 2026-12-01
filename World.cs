@@ -22,8 +22,14 @@ class World {
 
         InfoCard card3 = new("BMI",
             "BMI er vægt (kg) delt med højde (m) i anden.\n" +
-            "Under 18,5: undervægt, 18,5-24,9: normalvægt, 25-29,9: overvægt, 30+: svær overvægt.\n" +
-            "BMI skelner ikke mellem fedt og muskler."
+            "Mellem 18,5-24 Normalvægt, 25-29,9: overvægt, 30+: svær overvægt.\n" +
+            "BMI skelner ikke mellem kroppens sammensætning."
+        );
+
+        InfoCard card4 = new("Risiko",
+            "Cirka 80% af dem som udvikler type 2 diabetes ses en direkte sammenhæng med overvægt.\n" +
+            "Når man er overvægtige er der dobbelt så stor sandsynlighed for at få blodprop.\n" +
+            "Overvægt øger risikoen for at udvikle mindst 15 kræftformer."
         );
 
         // Spaces
@@ -33,7 +39,7 @@ class World {
         Space breakfast = new("Morgenmad", "morgenmad", card: card2);
         Space lunch = new("Frokost", "frokost");
         Space pause = new("Pause", "pause", card: card3);
-        Space dinner = new("Aftensmad", "aftensmad");
+        Space dinner = new("Aftensmad", "aftensmad", card: card4);
         Space machine = new("Maskine", "maskine", SpaceType.Machine);
 
         registration.Connect(start);
