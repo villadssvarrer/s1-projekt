@@ -21,7 +21,7 @@ class World {
         );
 
         InfoCard card3 = new("BMI",
-            "BMI er vægt (kg) delt med højde (m) i anden.\n" +
+            "BMI (kropsmasseindeks) er vægt (kg) delt med højde (m) i anden.\n" +
             "Mellem 18,5-24 Normalvægt, 25-29,9: overvægt, 30+: svær overvægt.\n" +
             "BMI skelner ikke mellem kroppens sammensætning."
         );
