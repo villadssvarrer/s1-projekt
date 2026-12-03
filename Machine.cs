@@ -24,6 +24,7 @@ public abstract class Machine {
         Console.WriteLine();
         Console.WriteLine($"Samlet indtag: {TotalCalories} kcal");
         Console.WriteLine($"Dagligt behov: {calorieNeed} kcal");
+        Console.WriteLine($"BMR: {(int)(calorieNeed/1.375)} kcal");
 
         int difference = (int)calorieNeed - TotalCalories;
 

@@ -22,12 +22,12 @@ class World {
 
         InfoCard card3 = new("BMI",
             "BMI (kropsmasseindeks) er vægt (kg) delt med højde (m) i anden.\n" +
-            "Mellem 18,5-24 Normalvægt, 25-29,9: overvægt, 30+: svær overvægt.\n" +
+            "BMI mellem 18,5-24: normalvægt, 25-29,9: overvægt og 30+: svær overvægt.\n" +
             "BMI skelner ikke mellem kroppens sammensætning."
         );
 
         InfoCard card4 = new("Risiko",
-            "Cirka 80% af dem som udvikler type 2 diabetes ses en direkte sammenhæng med overvægt.\n" +
+            "Cirka 80% af dem som udvikler type 2 diabetes er grunden overvægt.\n" +
             "Når man er overvægtige er der dobbelt så stor sandsynlighed for at få blodprop.\n" +
             "Overvægt øger risikoen for at udvikle mindst 15 kræftformer."
         );
