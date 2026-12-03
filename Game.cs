@@ -34,6 +34,12 @@ class Game {
         }
 
         Console.WriteLine("Velkommen til World of Calorie!");
+        Console.WriteLine("For at styre spillet skrives kommandoer og bekræfte med Enter.");
+        Console.WriteLine("Eksempel: \"gå registrer\" uden \" tegn og så tryk Enter.");
+        Console.WriteLine();
+
+        Console.WriteLine("Hvis du er i tvivl om, hvilke kommandoer der findes, kan du skrive hjælp.");
+        Console.WriteLine("Herunder vises alle kommandoer.");
         DisplayHelpCommand();
         
         Context context = new Context(world.GetEntry());

@@ -24,7 +24,7 @@ public abstract class Machine {
         Console.WriteLine();
         Console.WriteLine($"Samlet indtag: {TotalCalories} kcal");
         Console.WriteLine($"Dagligt behov: {calorieNeed} kcal");
-        Console.WriteLine($"BMR: {(int)(calorieNeed/1.375)} kcal");
+        Console.WriteLine($"BMR: {(int)human.GetBMR()} kcal");
 
         int difference = (int)calorieNeed - TotalCalories;
 
@@ -42,11 +42,9 @@ public abstract class Machine {
         Console.WriteLine($"Samlet point: {TotalPoints}/{maxPossiblePoints}");
 
         Console.WriteLine();
-
         human.PrintProfile();
 
         Console.WriteLine();
-
         human.PrintCards();
     }
 }

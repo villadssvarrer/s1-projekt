@@ -1,6 +1,6 @@
 [
     { "name": "Lasagne", "calories_per_100g": 160 },
-    { "name": "Pizza Margherita ", "calories_per_100g": 240 },
+    { "name": "Pizza Margherita", "calories_per_100g": 240 },
     { "name": "Spaghetti bolognese", "calories_per_100g": 140 },
     { "name": "Kylling i karry med ris", "calories_per_100g": 150 },
     { "name": "Bøf med kartofler", "calories_per_100g": 145 },

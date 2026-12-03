@@ -13,10 +13,10 @@ public class Human {
         Weight = weight;
         IsMale = male;
     }
-    
-    // Methods
-    public uint GetCalorieNeed() {
-        double bmr; // Basal metabolic rate
+
+    // Basal metabolic rate
+    public double GetBMR() {
+        double bmr;
 
         if (IsMale) {
             bmr = (10.0 * Weight) + (6.25 * Height) - (5.0 * Age) + 5.0;
@@ -25,6 +25,13 @@ public class Human {
             bmr = (10.0 * Weight) + (6.25 * Height) - (5.0 * Age) - 161.0;
         }
 
+        return bmr;
+    }
+    
+    // Methods
+    public uint GetCalorieNeed() {
+        double bmr = GetBMR();
+        
         // Adjust for daily activity (lightly active)
         bmr *= 1.375;
 
@@ -81,14 +88,17 @@ public class Human {
     }
 
     public void PrintProfile() {
-        Console.WriteLine("Dine oplysninger er:");
+        Console.WriteLine();
+        Console.WriteLine("[Spiller information]");
         Console.WriteLine();
 
-        Console.WriteLine("Din vægt er: " + Weight + " kg");
         Console.WriteLine("Din højde er: " + Height + " cm");
+        Console.WriteLine("Din vægt er: " + Weight + " kg");
         
         Console.WriteLine("Du er en " + (IsMale ? "mand" : "kvinde"));
-        Console.WriteLine("Dit bmi: " + GetBmi().ToString("F1"));
+
+        Console.WriteLine();
         Console.WriteLine("Du er " + InterpretBmi(GetBmi()));
+        Console.WriteLine("Dit bmi: " + GetBmi().ToString("F1"));
     }
 }

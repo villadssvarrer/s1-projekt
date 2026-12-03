@@ -82,7 +82,7 @@ class Space : Node {
         }
 
         PrintList("Måltider (brug 'spis <navn>'):", meals);
-        PrintList("Udgange (brug 'gå <navn>'):", exits);
+        PrintList("Valgmuligheder (brug 'gå <navn>'):", exits);
     }
 
     private static void PrintList(string header, List<string> items) {

@@ -1,5 +1,5 @@
 class World {
-    private const int MinChoices = 2;
+    private const int MinChoices = 3;
     private const int MaxChoices = 5;
 
     private readonly Space entry;
@@ -17,18 +17,18 @@ class World {
 
         InfoCard card2 = new("BMR",
             "BMR (basalstofskifte) er de kalorier, kroppen forbrænder i total hvile.\n" +
-            "Det udgør ca. 60-75 % af den samlede forbrænding."
+            "Det udgør ca. 60-75% af den samlede forbrænding."
         );
 
         InfoCard card3 = new("BMI",
             "BMI (kropsmasseindeks) er vægt (kg) delt med højde (m) i anden.\n" +
-            "BMI mellem 18,5-24: normalvægt, 25-29,9: overvægt og 30+: svær overvægt.\n" +
-            "BMI skelner ikke mellem kroppens sammensætning."
+            "BMI 18,5 til 24,9: normalvægt, 25 til 29,9: overvægt og 30+: svær overvægt.\n" +
+            "BMI tager ikke højde for kroppens sammensætning."
         );
 
         InfoCard card4 = new("Risiko",
-            "Cirka 80% af dem som udvikler type 2 diabetes er grunden overvægt.\n" +
-            "Når man er overvægtige er der dobbelt så stor sandsynlighed for at få blodprop.\n" +
+            "Cirka 80% af dem, der udvikler type 2-diabetes, er overvægtige.\n" +
+            "Når man er overvægtig, er der dobbelt så stor risiko for at få blodprop.\n" +
             "Overvægt øger risikoen for at udvikle mindst 15 kræftformer."
         );
 

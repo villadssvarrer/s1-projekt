@@ -108,15 +108,18 @@ class Context {
         uint Weight = ReadUint("Vægt (kg): ");
 
         Console.Write("Mand? (j/n): ");
-        string answer = Console.ReadLine() ?? "";
-        bool IsMale = answer.Equals("j", StringComparison.OrdinalIgnoreCase);
+        string Answer = Console.ReadLine() ?? "";
+        bool IsMale = Answer.Equals("j", StringComparison.OrdinalIgnoreCase);
 
         human = new Human(Age, Height, Weight, IsMale);
 
         double Bmi = human.GetBmi();
 
-        Console.WriteLine($"BMI: {Bmi:F1}"); // F = fixed-point, 1 = decimal places
-        Console.WriteLine(Human.InterpretBmi(Bmi));
+        Console.WriteLine($"BMI: {Bmi:F1} - {Human.InterpretBmi(Bmi)}"); // F = fixed-point, 1 = decimal places
+        Console.WriteLine();
+
+        Console.WriteLine("Nu skal du forsøge at spise som du ville gøre i løbet af en almindelig dag.");
+        Console.WriteLine("Saml infokort op undervejs for at lære mere!");
 
         if (Human.IsOverweight(Bmi)) {
             Console.WriteLine("Du er overvægtig, vi anbefaler at holde dig under dit daglige kalorieindtag.");
